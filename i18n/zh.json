@@ -1514,5 +1514,15 @@
 "Rageblade Kayle Mid": "Rageblade 中单凯尔",
 "{p0} first with {p1} and {p2} · the build of an EUW Master one-trick with a {n0} win rate over {n1} games": "先出 {p0}，搭配 {p1} 和 {p2} · 欧服大师专精玩家的出装，{n1} 场胜率 {n0}",
 "Start E, then Q, then W": "先 E，再 Q，然后 W",
-"Open EU builds": "打开欧服出装"
+"Open EU builds": "打开欧服出装",
+"Advent calendar": "降临节日历",
+"Behind every door is a thumbnail I'm testing on YouTube, from December {n0} to {n1}. One new door every day.": "每扇门后都是我在 YouTube 上测试的一张缩略图，12 月 {n0} 日至 {n1} 日，每天开一扇新门。",
+"Which one would you click? Tell me under my latest video.": "你会点哪一个？在我最新的视频下告诉我。",
+"{n0} / {n1} opened": "已开 {n0} / {n1}",
+"Opens tomorrow": "明天开启",
+"Opens in {n0} days": "{n0} 天后开启",
+"Door {n0} is empty. The calendar starts on December {n1}.": "{n0} 号门是空的，日历从 12 月 {n1} 日开始。",
+"Today's picture is on its way. Check back later today.": "今天的图片马上就来，稍后再来看看。",
+"December {n0}": "12 月 {n0} 日",
+"Empty": "空"
 }

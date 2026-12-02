@@ -1514,5 +1514,15 @@
 "Rageblade Kayle Mid": "Rageblade 미드 케일",
 "{p0} first with {p1} and {p2} · the build of an EUW Master one-trick with a {n0} win rate over {n1} games": "{p0} 선템에 {p1}, {p2} · {n1}판 승률 {n0}의 EUW 마스터 원챔 빌드",
 "Start E, then Q, then W": "E 먼저, 다음 Q, 그다음 W",
-"Open EU builds": "유럽 빌드 열기"
+"Open EU builds": "유럽 빌드 열기",
+"Advent calendar": "어드벤트 캘린더",
+"Behind every door is a thumbnail I'm testing on YouTube, from December {n0} to {n1}. One new door every day.": "문마다 제가 YouTube에서 테스트 중인 썸네일이 숨어 있어요. 12월 {n0}일부터 {n1}일까지, 매일 새 문이 열립니다.",
+"Which one would you click? Tell me under my latest video.": "어떤 걸 누르겠어요? 최신 영상 댓글로 알려 주세요.",
+"{n0} / {n1} opened": "{n0} / {n1} 열림",
+"Opens tomorrow": "내일 열려요",
+"Opens in {n0} days": "{n0}일 후에 열려요",
+"Door {n0} is empty. The calendar starts on December {n1}.": "{n0}번 문은 비어 있어요. 캘린더는 12월 {n1}일에 시작해요.",
+"Today's picture is on its way. Check back later today.": "오늘의 이미지는 곧 올라와요. 나중에 다시 와 주세요.",
+"December {n0}": "12월 {n0}일",
+"Empty": "비어 있음"
 }

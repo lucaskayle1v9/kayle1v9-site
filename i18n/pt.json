@@ -1514,5 +1514,15 @@
 "Rageblade Kayle Mid": "Kayle Rageblade mid",
 "{p0} first with {p1} and {p2} · the build of an EUW Master one-trick with a {n0} win rate over {n1} games": "{p0} primeiro, com {p1} e {p2} · a build de um one-trick Master do EUW com {n0} de winrate em {n1} partidas",
 "Start E, then Q, then W": "Comece com E, depois Q, depois W",
-"Open EU builds": "Abrir builds da EU"
+"Open EU builds": "Abrir builds da EU",
+"Advent calendar": "Calendário do Advento",
+"Behind every door is a thumbnail I'm testing on YouTube, from December {n0} to {n1}. One new door every day.": "Atrás de cada porta há uma thumbnail que estou testando no YouTube, de {n0} a {n1} de dezembro. Uma porta nova por dia.",
+"Which one would you click? Tell me under my latest video.": "Em qual você clicaria? Me conta no meu vídeo mais recente.",
+"{n0} / {n1} opened": "{n0} / {n1} abertas",
+"Opens tomorrow": "Abre amanhã",
+"Opens in {n0} days": "Abre em {n0} dias",
+"Door {n0} is empty. The calendar starts on December {n1}.": "A porta {n0} está vazia. O calendário começa em {n1} de dezembro.",
+"Today's picture is on its way. Check back later today.": "A imagem de hoje está a caminho. Volte mais tarde.",
+"December {n0}": "{n0} de dezembro",
+"Empty": "Vazia"
 }

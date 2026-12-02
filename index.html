@@ -12,7 +12,7 @@
   document.documentElement.lang = l;
   if(l !== "en"){
     document.documentElement.classList.add("i18n-wait"); setTimeout(function(){ document.documentElement.classList.remove("i18n-wait"); }, 2500);
-    try{ window.K_DICTP = fetch("i18n/" + l + ".json?v=2fb23e8741").then(function(r){ if(!r.ok) throw 0; return r.json(); }); window.K_DICTP.catch(function(){}); }catch(e){}
+    try{ window.K_DICTP = fetch("i18n/" + l + ".json?v=65979a8fc3").then(function(r){ if(!r.ok) throw 0; return r.json(); }); window.K_DICTP.catch(function(){}); }catch(e){}
   }
 })();
 </script>
@@ -2465,6 +2465,130 @@ section[data-off] *,section[data-off] *::before,section[data-off] *::after,.hero
   </script>
 </section>
 
+<!--ADVENT:start-->
+<section id="advent" hidden>
+<style>
+#advent{position:relative;overflow:hidden}
+#advent .wrap{position:relative}
+#advent .adhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+#advent .adcount{color:var(--gold);font-weight:700;font-size:.95rem;white-space:nowrap}
+#advent .adgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:26px}
+.adoor{position:relative;aspect-ratio:16/10;border:0;padding:0;border-radius:14px;background:#0E1730;cursor:pointer;perspective:700px;font:inherit;color:#F5F8FD}
+.adoor .adimg{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1d2b55,#0B1226)}
+.adoor .adimg img{width:100%;height:100%;object-fit:cover;display:block}
+.adoor .adflap{position:absolute;inset:0;border-radius:14px;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,1.2,.4,1),opacity .4s .55s;display:grid;place-items:center;
+  background:linear-gradient(145deg,#1A2A57,#101B3B 60%,#0C1530);border:1.5px solid rgba(240,185,75,.45);box-shadow:inset 0 0 0 4px rgba(240,185,75,.08)}
+.adoor .adflap::before{content:"";position:absolute;inset:7px;border-radius:9px;border:1px dashed rgba(240,185,75,.28)}
+.adoor .adflap::after{content:"";position:absolute;right:12%;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#F0B94B;box-shadow:0 0 8px rgba(240,185,75,.8)}
+.adoor .adn{position:relative;font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:800;line-height:1;color:#F0B94B;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.adoor.lock .adflap{filter:saturate(.5) brightness(.8)}
+.adoor.lock .adn{color:#8C9BBD}
+.adoor.ready .adflap{border-color:#F0B94B;animation:adglow 2.2s ease-in-out infinite}
+.adoor.open .adflap{transform:rotateY(-105deg);opacity:0;pointer-events:none}
+.adoor.empty .adimg{display:grid;place-items:center;color:#8C9BBD;font-size:.8rem;text-align:center;padding:6px}
+.adoor.today::after{content:"";position:absolute;inset:-4px;border-radius:17px;border:2px solid #F0B94B;pointer-events:none}
+.adoor.shake{animation:adshake .45s}
+.adoor:focus-visible{outline:3px solid #F0B94B;outline-offset:3px}
+.adoor.open:hover .adimg img{transform:scale(1.05)}
+.adoor .adimg img{transition:transform .5s}
+@keyframes adglow{50%{box-shadow:inset 0 0 0 4px rgba(240,185,75,.2),0 0 24px rgba(240,185,75,.45)}}
+@keyframes adshake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+#advent .admsg{min-height:1.6em;margin:16px 0 0;color:var(--muted);font-size:.95rem}
+#advent .adnote{margin-top:6px;color:var(--muted);font-size:.9rem}
+#adbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(5,9,22,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#adbox[hidden]{display:none}
+#adbox figure{margin:0;max-width:min(1100px,100%);width:100%}
+#adbox img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:14px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#adbox figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#F5F8FD;font-weight:600}
+#adbox .adbtns{display:flex;gap:8px}
+#adbox button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid rgba(240,185,75,.6);background:rgba(15,26,51,.8);color:#F5F8FD;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
+#adbox button:disabled{opacity:.35;cursor:default}
+@media (max-width:900px){#advent .adgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:520px){#advent .adgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.adoor,.adoor .adimg,.adoor .adflap{border-radius:10px}}
+@media (prefers-reduced-motion:reduce){.adoor .adflap{transition:none}.adoor.ready .adflap,.adoor.shake{animation:none}}
+</style>
+  <div class="wrap">
+    <div class="adhead">
+      <div>
+        <h2>Advent calendar</h2>
+        <p class="lead">Behind every door is a thumbnail I'm testing on YouTube, from December 2 to 31. One new door every day.</p>
+      </div>
+      <span class="adcount" id="adcount"></span>
+    </div>
+    <div class="adgrid" id="adgrid"></div>
+    <p class="admsg" id="admsg" aria-live="polite"></p>
+    <p class="adnote">Which one would you click? Tell me under my latest video.</p>
+  </div>
+  <div id="adbox" hidden role="dialog" aria-modal="true" aria-label="Advent calendar">
+    <figure><img id="adimg" alt=""><figcaption><span id="adcap"></span><span class="adbtns"><button type="button" id="adprev" aria-label="Previous">‹</button><button type="button" id="adnext" aria-label="Next">›</button><button type="button" id="adclose">Close</button></span></figcaption></figure>
+  </div>
+<script>
+(function(){
+  var A = {"from":"2026-12-01","to":"2027-01-06","month":"2026-12","first":2,"last":31,"order":[17,4,25,9,1,30,13,22,6,28,11,19,2,26,15,8,31,20,3,24,12,29,7,16,23,10,27,5,18,14,21],"pics":{}};
+  var sec = document.getElementById("advent"); if(!sec) return;
+  var today = ""; try{ today = new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Berlin"}); }catch(e){}
+  if(!today || today < A.from || today > A.to) return;
+  sec.hidden = false;
+  var dayNow = today.slice(0, 7) === A.month ? +today.slice(8, 10) : (today > A.month ? 99 : 0);
+  var KEY = "k1v9-advent-" + A.month, seen = {};
+  try{ (JSON.parse(localStorage.getItem(KEY) || "[]") || []).forEach(function(d){ seen[d] = 1; }); }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(Object.keys(seen).map(Number))); }catch(e){} }
+  var grid = document.getElementById("adgrid"), msg = document.getElementById("admsg"), cnt = document.getElementById("adcount");
+  var doors = {};
+  function say(t){ msg.textContent = t; }
+  function count(){ var n = 0; for(var d = A.first; d <= A.last; d++) if(seen[d] && A.pics[d] && d <= dayNow) n++; cnt.textContent = n + " / " + (A.last - A.first + 1) + " opened"; }
+  function img(d){ var im = new Image(); im.alt = "Thumbnail test, December " + d; im.loading = "lazy"; im.decoding = "async"; im.src = A.pics[d]; return im; }
+  A.order.forEach(function(d){
+    var b = document.createElement("button"); b.type = "button"; b.className = "adoor"; b.dataset.d = d;
+    var pic = document.createElement("div"); pic.className = "adimg";
+    var flap = document.createElement("div"); flap.className = "adflap";
+    var n = document.createElement("span"); n.className = "adn"; n.textContent = d; n.setAttribute("data-noi18n", ""); flap.appendChild(n);
+    b.appendChild(pic); b.appendChild(flap); grid.appendChild(b); doors[d] = b;
+    if(d === dayNow) b.classList.add("today");
+    if(d < A.first){ b.classList.add("empty"); if(d <= dayNow){ b.classList.add("open"); pic.textContent = "Empty"; } }
+    else if(d > dayNow) b.classList.add("lock");
+    else if(seen[d] && A.pics[d]){ b.classList.add("open"); pic.appendChild(img(d)); }
+    else b.classList.add("ready");
+    b.setAttribute("aria-label", "Door " + d);
+    b.addEventListener("click", function(){ tap(d); });
+  });
+  count();
+  function tap(d){
+    var b = doors[d];
+    if(d > dayNow){
+      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+      var k = d - dayNow; say(k === 1 ? "Opens tomorrow" : "Opens in " + k + " days"); return;
+    }
+    if(d < A.first){ say("Door 1 is empty. The calendar starts on December 2."); return; }
+    if(!A.pics[d]){ say("Today's picture is on its way. Check back later today."); return; }
+    if(!b.classList.contains("open")){
+      var pic = b.querySelector(".adimg"); if(!pic.firstChild) pic.appendChild(img(d));
+      b.classList.remove("ready"); b.classList.add("open"); seen[d] = 1; save(); count(); say("");
+      return;
+    }
+    show(d);
+  }
+  // big view of an opened door, with previous / next through the doors this visitor has opened
+  var box = document.getElementById("adbox"), bim = document.getElementById("adimg"), cap = document.getElementById("adcap");
+  var cur = 0;
+  function list(){ var l = []; for(var d = A.first; d <= Math.min(A.last, dayNow); d++) if(seen[d] && A.pics[d]) l.push(d); return l; }
+  function show(d){
+    cur = d; var l = list(), i = l.indexOf(d);
+    bim.src = A.pics[d]; bim.alt = "Thumbnail test, December " + d; cap.textContent = "December " + d;
+    document.getElementById("adprev").disabled = i <= 0; document.getElementById("adnext").disabled = i < 0 || i >= l.length - 1;
+    if(box.hidden){ box.hidden = false; document.getElementById("adclose").focus(); }
+  }
+  function step(k){ var l = list(), i = l.indexOf(cur) + k; if(i >= 0 && i < l.length) show(l[i]); }
+  function hide(){ box.hidden = true; if(doors[cur]) doors[cur].focus(); }
+  document.getElementById("adprev").onclick = function(){ step(-1); };
+  document.getElementById("adnext").onclick = function(){ step(1); };
+  document.getElementById("adclose").onclick = hide;
+  box.addEventListener("click", function(e){ if(e.target === box) hide(); });
+  document.addEventListener("keydown", function(e){ if(box.hidden) return; if(e.key === "Escape") hide(); else if(e.key === "ArrowLeft") step(-1); else if(e.key === "ArrowRight") step(1); });
+})();
+</script>
+</section>
+<!--ADVENT:end-->
 <section id="videos">
   <div class="wrap">
     <h2>Latest videos</h2>
@@ -8427,7 +8551,7 @@ html:lang(ko) h1,html:lang(ko) h2,html:lang(ko) h3,html:lang(ja) h1,html:lang(ja
 </style>
 <script>
 (function(){
-  var DICT = {}, NAMES = ["Blade of the Ruined King", "Ionian Boots of Lucidity", "Tenacity and Slow Resist", "Rylai's Crystal Scepter", "Lord Dominik's Regards", "Jak'Sho, The Protean", "Berserker's Greaves", "Guinsoo's Rageblade", "Mejai's Soulstealer", "Boots of Swiftness", "Gluttonous Greaves", "Immortal Shieldbow", "Mercurial Scimitar", "Rabadon's Deathcap", "Runaan's Hurricane", "Zhonya's Hourglass", "Legend: Bloodline", "Refillable Potion", "Hextech Gunblade", "Legend: Alacrity", "Mercury's Treads", "Plated Steelcaps", "Presence of Mind", "Press the Attack", "Rapid Firecannon", "Sorcerer's Shoes", "Gathering Storm", "Mortal Reminder", "Absolute Focus", "Adaptive Force", "Banshee's Veil", "Doran's Shield", "Fleet Footwork", "Guardian Angel", "Health Scaling", "Kaenic Rookern", "Morellonomicon", "Nashor's Tooth", "Phantom Dancer", "Bloodthirster", "Coup de Grace", "Doran's Blade", "Dusk and Dawn", "Health Potion", "Infinity Edge", "Kraken Slayer", "Legend: Haste", "The Collector", "Attack Speed", "Aurelion Sol", "Bone Plating", "Conditioning", "Doran's Helm", "Doran's Ring", "Font of Life", "Heimerdinger", "Lethal Tempo", "Nimbus Cloak", "Statikk Shiv", "Triple Tonic", "Twisted Fate", "Absorb Life", "Doran's Bow", "Inspiration", "Mordekaiser", "Second Wind", "Shadowflame", "Shield Bash", "Unflinching", "Cassiopeia", "Last Stand", "Move Speed", "Overgrowth", "Revitalize", "Tahm Kench", "Tryndamere", "Void Staff", "Cash Back", "Dr. Mundo", "Gangplank", "Lich Bane", "Lissandra", "Master Yi", "Precision", "Wit's End", "Celerity", "Cho'Gath", "Cut Down", "Demolish", "Kassadin", "Katarina", "Malphite", "Malzahar", "Manamune", "Pantheon", "Renekton", "Teleport", "Terminus", "Tristana", "Vladimir", "Volibear", "Xin Zhao", "Ambessa", "Barrier", "Camille", "Cleanse", "Exhaust", "K'Sante", "LeBlanc", "Naafiri", "Orianna", "Resolve", "Smolder", "Sorcery", "Taliyah", "Triumph", "Trundle", "Vel'Koz", "Warwick", "Aatrox", "Akshan", "Anivia", "Aurora", "Darius", "Ezreal", "Gragas", "Health", "Ignite", "Illaoi", "Irelia", "Kennen", "Maokai", "Qiyana", "Rumble", "Scorch", "Singed", "Syndra", "Veigar", "Viktor", "Wukong", "Xerath", "Yorick", "Zaahen", "Akali", "Annie", "Boots", "Corki", "Diana", "Fiora", "Flash", "Galio", "Garen", "Ghost", "Jayce", "Locke", "Nasus", "Poppy", "Quinn", "Riven", "Smite", "Swain", "Sylas", "Talon", "Teemo", "Urgot", "Varus", "Vayne", "Yasuo", "Ahri", "Azir", "Cull", "Ekko", "Fizz", "Gnar", "Gwen", "Heal", "Hwei", "Kled", "Olaf", "Ornn", "Ryze", "Sett", "Shen", "Sion", "Udyr", "Yone", "Jax", "Lux", "Mel", "Vex", "Zac", "Zed", "Zoe"], LABELS = [["en", "English"], ["de", "Deutsch"], ["es", "Español"], ["pt", "Português"], ["fr", "Français"], ["tr", "Türkçe"], ["ko", "한국어"], ["zh", "简体中文"], ["ja", "日本語"], ["ru", "Русский"]], VER = "2fb23e8741";
+  var DICT = {}, NAMES = ["Blade of the Ruined King", "Ionian Boots of Lucidity", "Tenacity and Slow Resist", "Rylai's Crystal Scepter", "Lord Dominik's Regards", "Jak'Sho, The Protean", "Berserker's Greaves", "Guinsoo's Rageblade", "Mejai's Soulstealer", "Boots of Swiftness", "Gluttonous Greaves", "Immortal Shieldbow", "Mercurial Scimitar", "Rabadon's Deathcap", "Runaan's Hurricane", "Zhonya's Hourglass", "Legend: Bloodline", "Refillable Potion", "Hextech Gunblade", "Legend: Alacrity", "Mercury's Treads", "Plated Steelcaps", "Presence of Mind", "Press the Attack", "Rapid Firecannon", "Sorcerer's Shoes", "Gathering Storm", "Mortal Reminder", "Absolute Focus", "Adaptive Force", "Banshee's Veil", "Doran's Shield", "Fleet Footwork", "Guardian Angel", "Health Scaling", "Kaenic Rookern", "Morellonomicon", "Nashor's Tooth", "Phantom Dancer", "Bloodthirster", "Coup de Grace", "Doran's Blade", "Dusk and Dawn", "Health Potion", "Infinity Edge", "Kraken Slayer", "Legend: Haste", "The Collector", "Attack Speed", "Aurelion Sol", "Bone Plating", "Conditioning", "Doran's Helm", "Doran's Ring", "Font of Life", "Heimerdinger", "Lethal Tempo", "Nimbus Cloak", "Statikk Shiv", "Triple Tonic", "Twisted Fate", "Absorb Life", "Doran's Bow", "Inspiration", "Mordekaiser", "Second Wind", "Shadowflame", "Shield Bash", "Unflinching", "Cassiopeia", "Last Stand", "Move Speed", "Overgrowth", "Revitalize", "Tahm Kench", "Tryndamere", "Void Staff", "Cash Back", "Dr. Mundo", "Gangplank", "Lich Bane", "Lissandra", "Master Yi", "Precision", "Wit's End", "Celerity", "Cho'Gath", "Cut Down", "Demolish", "Kassadin", "Katarina", "Malphite", "Malzahar", "Manamune", "Pantheon", "Renekton", "Teleport", "Terminus", "Tristana", "Vladimir", "Volibear", "Xin Zhao", "Ambessa", "Barrier", "Camille", "Cleanse", "Exhaust", "K'Sante", "LeBlanc", "Naafiri", "Orianna", "Resolve", "Smolder", "Sorcery", "Taliyah", "Triumph", "Trundle", "Vel'Koz", "Warwick", "Aatrox", "Akshan", "Anivia", "Aurora", "Darius", "Ezreal", "Gragas", "Health", "Ignite", "Illaoi", "Irelia", "Kennen", "Maokai", "Qiyana", "Rumble", "Scorch", "Singed", "Syndra", "Veigar", "Viktor", "Wukong", "Xerath", "Yorick", "Zaahen", "Akali", "Annie", "Boots", "Corki", "Diana", "Fiora", "Flash", "Galio", "Garen", "Ghost", "Jayce", "Locke", "Nasus", "Poppy", "Quinn", "Riven", "Smite", "Swain", "Sylas", "Talon", "Teemo", "Urgot", "Varus", "Vayne", "Yasuo", "Ahri", "Azir", "Cull", "Ekko", "Fizz", "Gnar", "Gwen", "Heal", "Hwei", "Kled", "Olaf", "Ornn", "Ryze", "Sett", "Shen", "Sion", "Udyr", "Yone", "Jax", "Lux", "Mel", "Vex", "Zac", "Zed", "Zoe"], LABELS = [["en", "English"], ["de", "Deutsch"], ["es", "Español"], ["pt", "Português"], ["fr", "Français"], ["tr", "Türkçe"], ["ko", "한국어"], ["zh", "简体中文"], ["ja", "日本語"], ["ru", "Русский"]], VER = "65979a8fc3";
   var lang = window.K_LANG || "en", collect = /[?&]i18n=collect/.test(location.search);
   var SEEN = window.__I18N_SEEN = collect ? {} : null;
   var MON = {de:{Jan:"Jan.",Feb:"Feb.",Mar:"März",Apr:"Apr.",May:"Mai",Jun:"Juni",Jul:"Juli",Aug:"Aug.",Sep:"Sep.",Oct:"Okt.",Nov:"Nov.",Dec:"Dez."},

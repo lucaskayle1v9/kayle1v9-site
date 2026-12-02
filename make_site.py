@@ -118,6 +118,12 @@ import botw
 botw.add_translations(_repo)
 s = botw.apply(s)
 
+# --- Advent calendar section, December 2026 (advent.py; pictures in advent/<day>.webp) ------------------
+# Hides itself outside 1 Dec 2026 - 6 Jan 2027.
+import advent
+advent.add_translations(_repo)
+s = advent.apply(s)
+
 # --- Language switch (EN source + i18n/<code>.json, fetched per language) -----------------------------
 import i18n
 s = i18n.apply(s, i18n.load(_repo))

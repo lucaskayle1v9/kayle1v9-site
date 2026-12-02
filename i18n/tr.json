@@ -1514,5 +1514,15 @@
 "Rageblade Kayle Mid": "Rageblade Kayle Mid",
 "{p0} first with {p1} and {p2} · the build of an EUW Master one-trick with a {n0} win rate over {n1} games": "Önce {p0}, {p1} ve {p2} ile · {n1} maçta {n0} winrate'li bir EUW Master one-trick'in buildi",
 "Start E, then Q, then W": "Önce E, sonra Q, sonra W",
-"Open EU builds": "EU buildlerini aç"
+"Open EU builds": "EU buildlerini aç",
+"Advent calendar": "Advent takvimi",
+"Behind every door is a thumbnail I'm testing on YouTube, from December {n0} to {n1}. One new door every day.": "Her kapının arkasında YouTube'da denediğim bir küçük resim var, {n0}-{n1} Aralık arası. Her gün yeni bir kapı.",
+"Which one would you click? Tell me under my latest video.": "Hangisine tıklardın? Son videomun altına yaz.",
+"{n0} / {n1} opened": "{n0} / {n1} açıldı",
+"Opens tomorrow": "Yarın açılıyor",
+"Opens in {n0} days": "{n0} gün sonra açılıyor",
+"Door {n0} is empty. The calendar starts on December {n1}.": "{n0}. kapı boş. Takvim {n1} Aralık'ta başlıyor.",
+"Today's picture is on its way. Check back later today.": "Bugünün görseli yolda. Daha sonra tekrar bak.",
+"December {n0}": "{n0} Aralık",
+"Empty": "Boş"
 }
