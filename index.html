@@ -2500,7 +2500,9 @@ section[data-off] *,section[data-off] *::before,section[data-off] *::after,.hero
 #adbox figure{margin:0;max-width:min(1100px,100%);width:100%}
 #adbox img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:14px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #adbox figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#F5F8FD;font-weight:600}
-#adbox #adyt{margin-left:12px;color:#F0B94B;font-weight:600}
+#adbox #adyt{display:inline-block;margin-left:12px;color:#F0B94B;font-weight:600;white-space:nowrap}
+#adbox figcaption{flex-wrap:wrap}
+@media (max-width:520px){#adbox #adyt{display:block;margin:4px 0 0}}
 #adbox .adbtns{display:flex;gap:8px}
 #adbox button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid rgba(240,185,75,.6);background:rgba(15,26,51,.8);color:#F5F8FD;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
 #adbox button:disabled{opacity:.35;cursor:default}
@@ -2570,7 +2572,9 @@ section[data-off] *,section[data-off] *::before,section[data-off] *::after,.hero
     show(d);
   }
   // big view of an opened door, with previous / next through the doors this visitor has opened
-  var box = document.getElementById("adbox"), bim = document.getElementById("adimg"), cap = document.getElementById("adcap");
+  // the section is its own stacking layer (z-index 1), so later sections would sit on top of the big view: move it to <body>
+  var box = document.getElementById("adbox"); document.body.appendChild(box);
+  var bim = document.getElementById("adimg"), cap = document.getElementById("adcap");
   var cur = 0;
   function list(){ var l = []; for(var d = A.first; d <= Math.min(A.last, dayNow); d++) if(seen[d] && A.pics[d]) l.push(d); return l; }
   function show(d){
