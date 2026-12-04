@@ -2472,7 +2472,7 @@ section[data-off] *,section[data-off] *::before,section[data-off] *::after,.hero
 #advent .wrap{position:relative}
 #advent .adhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
 #advent .adcount{color:var(--gold);font-weight:700;font-size:.95rem;white-space:nowrap}
-#advent .adgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:26px}
+#advent .adgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-top:26px}
 .adoor{position:relative;aspect-ratio:16/10;border:0;padding:0;border-radius:14px;background:#0E1730;cursor:pointer;perspective:700px;font:inherit;color:#F5F8FD}
 .adoor .adimg{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1d2b55,#0B1226)}
 .adoor .adimg img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2504,8 +2504,8 @@ section[data-off] *,section[data-off] *::before,section[data-off] *::after,.hero
 #adbox .adbtns{display:flex;gap:8px}
 #adbox button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid rgba(240,185,75,.6);background:rgba(15,26,51,.8);color:#F5F8FD;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
 #adbox button:disabled{opacity:.35;cursor:default}
-@media (max-width:900px){#advent .adgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media (max-width:520px){#advent .adgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.adoor,.adoor .adimg,.adoor .adflap{border-radius:10px}}
+@media (max-width:900px){#advent .adgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:520px){#advent .adgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.adoor,.adoor .adimg,.adoor .adflap{border-radius:10px}}
 @media (prefers-reduced-motion:reduce){.adoor .adflap{transition:none}.adoor.ready .adflap,.adoor.shake{animation:none}}
 </style>
   <div class="wrap">
@@ -2525,7 +2525,7 @@ section[data-off] *,section[data-off] *::before,section[data-off] *::after,.hero
   </div>
 <script>
 (function(){
-  var A = {"from":"2026-12-01","to":"2027-01-06","month":"2026-12","first":2,"last":31,"videos":{"2":"jZyeKkmd8N8","3":"QGW2XBCZmds"},"order":[17,4,25,9,1,30,13,22,6,28,11,19,2,26,15,8,31,20,3,24,12,29,7,16,23,10,27,5,18,14,21],"pics":{"2":"https://i.ytimg.com/vi/jZyeKkmd8N8/maxresdefault.jpg","3":"https://i.ytimg.com/vi/QGW2XBCZmds/maxresdefault.jpg"}};
+  var A = {"from":"2026-12-01","to":"2027-01-06","month":"2026-12","first":2,"last":31,"videos":{"2":"jZyeKkmd8N8","3":"QGW2XBCZmds"},"order":[17,4,25,9,30,13,22,6,28,11,19,2,26,15,8,31,20,3,24,12,29,7,16,23,10,27,5,18,14,21],"pics":{"2":"https://i.ytimg.com/vi/jZyeKkmd8N8/maxresdefault.jpg","3":"https://i.ytimg.com/vi/QGW2XBCZmds/maxresdefault.jpg"}};
   var sec = document.getElementById("advent"); if(!sec) return;
   var today = ""; try{ today = new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Berlin"}); }catch(e){}
   if(!today || today < A.from || today > A.to) return;

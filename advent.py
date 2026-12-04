@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Advent calendar section on kayle1v9.com (December 2026): one thumbnail test behind every door.
 
-Door 1 stays empty, doors 2 to 31 each show the picture Lucas is testing on YouTube that day.
+Doors 2 to 31 (no door 1, the series starts on 2 Dec) each show the picture Lucas is testing on YouTube that day.
 A door opens on its own date (Europe/Berlin). Every visitor opens doors for themselves; which doors they
 opened is kept in their browser (localStorage). The section shows from 1 Dec 2026 to 6 Jan 2027 and hides
 itself outside that window, so nothing has to be switched off by hand.
@@ -24,12 +24,12 @@ ANCHOR = '<section id="videos">'
 
 CFG = {
     "from": "2026-12-01", "to": "2027-01-06",   # section visible on these days (Berlin time)
-    "month": "2026-12", "first": 2, "last": 31,  # door 1 is empty, pictures on doors 2-31
+    "month": "2026-12", "first": 2, "last": 31,  # doors 2-31 (there is no door 1, the series starts on 2 Dec)
     # door positions on the calendar (shuffled like a real advent calendar, same for everyone)
     # door -> YouTube video of that day; its thumbnail is used when advent/<day>.webp does not exist,
     # and the big view links to the video
     "videos": {"2": "jZyeKkmd8N8", "3": "QGW2XBCZmds"},
-    "order": [17, 4, 25, 9, 1, 30, 13, 22, 6, 28, 11, 19, 2, 26, 15, 8, 31, 20, 3, 24, 12, 29, 7, 16, 23, 10, 27, 5, 18, 14, 21],
+    "order": [17, 4, 25, 9, 30, 13, 22, 6, 28, 11, 19, 2, 26, 15, 8, 31, 20, 3, 24, 12, 29, 7, 16, 23, 10, 27, 5, 18, 14, 21],
 }
 
 HTML = r"""__START__
@@ -39,7 +39,7 @@ HTML = r"""__START__
 #advent .wrap{position:relative}
 #advent .adhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
 #advent .adcount{color:var(--gold);font-weight:700;font-size:.95rem;white-space:nowrap}
-#advent .adgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:26px}
+#advent .adgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-top:26px}
 .adoor{position:relative;aspect-ratio:16/10;border:0;padding:0;border-radius:14px;background:#0E1730;cursor:pointer;perspective:700px;font:inherit;color:#F5F8FD}
 .adoor .adimg{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1d2b55,#0B1226)}
 .adoor .adimg img{width:100%;height:100%;object-fit:cover;display:block}
@@ -71,8 +71,8 @@ HTML = r"""__START__
 #adbox .adbtns{display:flex;gap:8px}
 #adbox button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid rgba(240,185,75,.6);background:rgba(15,26,51,.8);color:#F5F8FD;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
 #adbox button:disabled{opacity:.35;cursor:default}
-@media (max-width:900px){#advent .adgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media (max-width:520px){#advent .adgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.adoor,.adoor .adimg,.adoor .adflap{border-radius:10px}}
+@media (max-width:900px){#advent .adgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:520px){#advent .adgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.adoor,.adoor .adimg,.adoor .adflap{border-radius:10px}}
 @media (prefers-reduced-motion:reduce){.adoor .adflap{transition:none}.adoor.ready .adflap,.adoor.shake{animation:none}}
 </style>
   <div class="wrap">
