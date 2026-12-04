@@ -26,6 +26,9 @@ CFG = {
     "from": "2026-12-01", "to": "2027-01-06",   # section visible on these days (Berlin time)
     "month": "2026-12", "first": 2, "last": 31,  # door 1 is empty, pictures on doors 2-31
     # door positions on the calendar (shuffled like a real advent calendar, same for everyone)
+    # door -> YouTube video of that day; its thumbnail is used when advent/<day>.webp does not exist,
+    # and the big view links to the video
+    "videos": {"2": "jZyeKkmd8N8", "3": "QGW2XBCZmds"},
     "order": [17, 4, 25, 9, 1, 30, 13, 22, 6, 28, 11, 19, 2, 26, 15, 8, 31, 20, 3, 24, 12, 29, 7, 16, 23, 10, 27, 5, 18, 14, 21],
 }
 
@@ -64,6 +67,7 @@ HTML = r"""__START__
 #adbox figure{margin:0;max-width:min(1100px,100%);width:100%}
 #adbox img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:14px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #adbox figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#F5F8FD;font-weight:600}
+#adbox #adyt{margin-left:12px;color:#F0B94B;font-weight:600}
 #adbox .adbtns{display:flex;gap:8px}
 #adbox button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid rgba(240,185,75,.6);background:rgba(15,26,51,.8);color:#F5F8FD;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
 #adbox button:disabled{opacity:.35;cursor:default}
@@ -84,7 +88,7 @@ HTML = r"""__START__
     <p class="adnote">Which one would you click? Tell me under my latest video.</p>
   </div>
   <div id="adbox" hidden role="dialog" aria-modal="true" aria-label="Advent calendar">
-    <figure><img id="adimg" alt=""><figcaption><span id="adcap"></span><span class="adbtns"><button type="button" id="adprev" aria-label="Previous">‹</button><button type="button" id="adnext" aria-label="Next">›</button><button type="button" id="adclose">Close</button></span></figcaption></figure>
+    <figure><img id="adimg" alt=""><figcaption><span><span id="adcap"></span> <a id="adyt" target="_blank" rel="noopener" hidden>Watch on YouTube</a></span><span class="adbtns"><button type="button" id="adprev" aria-label="Previous">‹</button><button type="button" id="adnext" aria-label="Next">›</button><button type="button" id="adclose">Close</button></span></figcaption></figure>
   </div>
 <script>
 (function(){
@@ -139,6 +143,7 @@ HTML = r"""__START__
   function show(d){
     cur = d; var l = list(), i = l.indexOf(d);
     bim.src = A.pics[d]; bim.alt = "Thumbnail test, December " + d; cap.textContent = "December " + d;
+    var yt = document.getElementById("adyt"), vid = (A.videos || {})[d]; yt.hidden = !vid; if(vid) yt.href = "https://www.youtube.com/watch?v=" + vid;
     document.getElementById("adprev").disabled = i <= 0; document.getElementById("adnext").disabled = i < 0 || i >= l.length - 1;
     if(box.hidden){ box.hidden = false; document.getElementById("adclose").focus(); }
   }
@@ -204,6 +209,8 @@ def pictures():
             if m and CFG['first'] <= int(m.group(1)) <= CFG['last']:
                 h = hashlib.sha1(open(os.path.join(DIR, f), 'rb').read()).hexdigest()[:8]
                 pics[int(m.group(1))] = 'advent/%s?v=%s' % (f, h)
+    for d, vid in CFG.get('videos', {}).items():
+        pics.setdefault(int(d), 'https://i.ytimg.com/vi/%s/maxresdefault.jpg' % vid)
     return pics
 
 
