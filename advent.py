@@ -28,7 +28,7 @@ CFG = {
     # door positions on the calendar (shuffled like a real advent calendar, same for everyone)
     # door -> YouTube video of that day; its thumbnail is used when advent/<day>.webp does not exist,
     # and the big view links to the video
-    "videos": {"2": "jZyeKkmd8N8", "3": "QGW2XBCZmds"},
+    "videos": {"2": "jZyeKkmd8N8", "3": "QGW2XBCZmds", "4": "XoxvfaVOk4o"},
     "order": [17, 4, 25, 9, 30, 13, 22, 6, 28, 11, 19, 2, 26, 15, 8, 31, 20, 3, 24, 12, 29, 7, 16, 23, 10, 27, 5, 18, 14, 21],
 }
 
